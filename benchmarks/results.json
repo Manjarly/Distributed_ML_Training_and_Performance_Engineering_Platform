@@ -1,0 +1,198 @@
+{
+  "precision": {
+    "device": "mps",
+    "modes": {
+      "fp32": {
+        "avg_step_ms": 45.9,
+        "tokens_per_sec": 22313.8,
+        "peak_mem_mb": 128.37,
+        "final_loss": 247.58818
+      },
+      "fp16": {
+        "avg_step_ms": 49.15,
+        "tokens_per_sec": 20836.2,
+        "peak_mem_mb": 130.35,
+        "final_loss": 247.5802
+      },
+      "bf16": {
+        "avg_step_ms": 49.09,
+        "tokens_per_sec": 20863.0,
+        "peak_mem_mb": 122.64,
+        "final_loss": 247.57031
+      }
+    }
+  },
+  "batch_and_checkpointing": [
+    {
+      "batch_size": 2,
+      "activation_checkpointing": false,
+      "avg_step_ms": 27.66,
+      "tokens_per_sec": 9264.9,
+      "peak_mem_mb": 95.91
+    },
+    {
+      "batch_size": 4,
+      "activation_checkpointing": false,
+      "avg_step_ms": 34.29,
+      "tokens_per_sec": 14940.1,
+      "peak_mem_mb": 107.5
+    },
+    {
+      "batch_size": 8,
+      "activation_checkpointing": false,
+      "avg_step_ms": 51.46,
+      "tokens_per_sec": 19952.5,
+      "peak_mem_mb": 118.89
+    },
+    {
+      "batch_size": 16,
+      "activation_checkpointing": false,
+      "avg_step_ms": 80.16,
+      "tokens_per_sec": 25568.3,
+      "peak_mem_mb": 104.95
+    },
+    {
+      "batch_size": 2,
+      "activation_checkpointing": true,
+      "avg_step_ms": 35.41,
+      "tokens_per_sec": 7232.0,
+      "peak_mem_mb": 78.49
+    },
+    {
+      "batch_size": 4,
+      "activation_checkpointing": true,
+      "avg_step_ms": 44.22,
+      "tokens_per_sec": 11582.6,
+      "peak_mem_mb": 80.69
+    },
+    {
+      "batch_size": 8,
+      "activation_checkpointing": true,
+      "avg_step_ms": 62.12,
+      "tokens_per_sec": 16487.0,
+      "peak_mem_mb": 92.24
+    },
+    {
+      "batch_size": 16,
+      "activation_checkpointing": true,
+      "avg_step_ms": 99.02,
+      "tokens_per_sec": 20684.7,
+      "peak_mem_mb": 92.36
+    }
+  ],
+  "distributed": {
+    "scaling": [
+      {
+        "world_size": 1,
+        "mode": "bucketed",
+        "avg_step_ms": 17.54,
+        "avg_comm_wait_ms": 0.0,
+        "comm_pct": 0.0,
+        "global_tokens_per_sec": 14596.9,
+        "rank0_opt_state_mb": 16.513,
+        "speedup": 1.0,
+        "scaling_efficiency_pct": 100.0
+      },
+      {
+        "world_size": 2,
+        "mode": "bucketed",
+        "avg_step_ms": 23.64,
+        "avg_comm_wait_ms": 1.43,
+        "comm_pct": 6.0,
+        "global_tokens_per_sec": 21660.2,
+        "rank0_opt_state_mb": 16.513,
+        "speedup": 1.48,
+        "scaling_efficiency_pct": 74.0
+      },
+      {
+        "world_size": 4,
+        "mode": "bucketed",
+        "avg_step_ms": 39.55,
+        "avg_comm_wait_ms": 2.83,
+        "comm_pct": 7.2,
+        "global_tokens_per_sec": 25890.6,
+        "rank0_opt_state_mb": 16.513,
+        "speedup": 1.77,
+        "scaling_efficiency_pct": 44.2
+      }
+    ],
+    "overlap_and_zero_4ranks": [
+      {
+        "world_size": 4,
+        "mode": "naive",
+        "avg_step_ms": 46.23,
+        "avg_comm_wait_ms": 17.24,
+        "comm_pct": 37.3,
+        "global_tokens_per_sec": 22151.5,
+        "rank0_opt_state_mb": 16.513
+      },
+      {
+        "world_size": 4,
+        "mode": "bucketed",
+        "avg_step_ms": 39.84,
+        "avg_comm_wait_ms": 5.93,
+        "comm_pct": 14.9,
+        "global_tokens_per_sec": 25703.3,
+        "rank0_opt_state_mb": 16.513
+      },
+      {
+        "world_size": 4,
+        "mode": "zero1",
+        "avg_step_ms": 42.57,
+        "avg_comm_wait_ms": 3.44,
+        "comm_pct": 8.1,
+        "global_tokens_per_sec": 24054.4,
+        "rank0_opt_state_mb": 4.044
+      }
+    ]
+  },
+  "fused_kernels": {
+    "shape": "[4096, 1024] fp32 (CPU)",
+    "rmsnorm": {
+      "eager_ms": 1.835,
+      "fused_cpp_ms": 0.959,
+      "speedup": 1.91,
+      "eager_bw_gbps": 18.284,
+      "fused_bw_gbps": 35.008
+    },
+    "swiglu": {
+      "eager_ms": 1.897,
+      "fused_cpp_ms": 1.586,
+      "speedup": 1.2,
+      "eager_bw_gbps": 26.532,
+      "fused_bw_gbps": 31.74
+    }
+  },
+  "checkpointing": {
+    "model_params": 4212992,
+    "checkpoint_size_mb": 48.251,
+    "save_ms": 98.83,
+    "load_and_verify_ms": 32.92
+  },
+  "zero_analytical_100M_8gpus": {
+    "ddp": {
+      "weights_mb": 190.73,
+      "grads_mb": 190.73,
+      "optimizer_mb": 1144.41,
+      "total_mb": 1525.88
+    },
+    "zero_1": {
+      "weights_mb": 190.73,
+      "grads_mb": 190.73,
+      "optimizer_mb": 143.05,
+      "total_mb": 524.52
+    },
+    "zero_2": {
+      "weights_mb": 190.73,
+      "grads_mb": 23.84,
+      "optimizer_mb": 143.05,
+      "total_mb": 357.63
+    },
+    "zero_3_fsdp": {
+      "weights_mb": 23.84,
+      "grads_mb": 23.84,
+      "optimizer_mb": 143.05,
+      "total_mb": 190.73
+    }
+  }
+}

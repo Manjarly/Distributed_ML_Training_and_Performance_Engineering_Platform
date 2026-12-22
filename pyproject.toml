@@ -1,0 +1,8 @@
+[project]
+name = "distributed-ml-training-platform"
+version = "0.1.0"
+description = "Distributed ML Training & Performance Engineering Platform: DDP, ZeRO/FSDP sharding, bucketed AllReduce overlap, Triton/C++17 fused kernels, memory/compute profiling, and fault-tolerant checkpointing."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
